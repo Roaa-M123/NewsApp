@@ -131,6 +131,10 @@ I used **Cubit** from the `flutter_bloc` package.
 ### 4.2 How state flows in the app
 
 The flow is **one-directional**: the UI only *sends events*, the Cubit is the only one that *emits states*, and the UI only *renders* them.
+```mermaid
+flowchart TD
+    A --> B
+```
 
 ```mermaid
 flowchart TB
@@ -174,6 +178,7 @@ flowchart TB
 
 
 **A) First load, refresh and retry**
+
 
 ```mermaid
 flowchart LR
@@ -415,16 +420,19 @@ sequenceDiagram
 ```mermaid
 flowchart TD
     START([Any navigation]) --> Q0{"Location is Splash?"}
-    Q0 -- yes --> A0([Allow])
-    Q0 -- no --> Q1{"Onboarding seen?"}
-    Q1 -- no --> ONB([Go to Onboarding])
-    Q1 -- yes --> Q2{"User logged in?"}
-    Q2 -- no --> Q3{"Going to Login<br/>or Signup?"}
-    Q3 -- yes --> A1([Allow])
-    Q3 -- no --> LOGIN([Go to Login])
-    Q2 -- yes --> Q4{"Going to Login, Signup<br/>or Onboarding?"}
-    Q4 -- yes --> HOME([Go to App Layout])
-    Q4 -- no --> A2([Allow])
+    Q0 -- Yes --> A0([Allow])
+    Q0 -- No --> Q1{"Onboarding seen?"}
+
+    Q1 -- No --> ONB([Go to Onboarding])
+    Q1 -- Yes --> Q2{"User logged in?"}
+
+    Q2 -- No --> Q3{"Going to Login or Signup?"}
+    Q3 -- Yes --> A1([Allow])
+    Q3 -- No --> LOGIN([Go to Login])
+
+    Q2 -- Yes --> Q4{"Going to Login, Signup or Onboarding?"}
+    Q4 -- Yes --> HOME([Go to App Layout])
+    Q4 -- No --> A2([Allow])
 ```
 
 ### 5.6 Error handling
